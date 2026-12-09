@@ -692,7 +692,7 @@ Get property value with optional default.
 
 **Parameters:**
 
-- `obj` (Union[types.SimpleNamespace, dict], required)
+- `obj` (types.SimpleNamespace | dict, required)
 - `key` (str, required)
 - `default` (Any, optional, default: `None`)
 
@@ -706,7 +706,7 @@ Check if object has property.
 
 **Parameters:**
 
-- `obj` (Union[types.SimpleNamespace, dict], required)
+- `obj` (types.SimpleNamespace | dict, required)
 - `key` (str, required)
 
 **Returns:** `bool`
@@ -727,10 +727,10 @@ Remove property (returns object for chaining).
 
 **Parameters:**
 
-- `obj` (Union[types.SimpleNamespace, dict], required)
+- `obj` (types.SimpleNamespace | dict, required)
 - `key` (str, required)
 
-**Returns:** `Union[types.SimpleNamespace, dict]`
+**Returns:** `types.SimpleNamespace | dict`
 
 ---
 
@@ -740,11 +740,11 @@ Set property value (returns object for chaining).
 
 **Parameters:**
 
-- `obj` (Union[types.SimpleNamespace, dict], required)
+- `obj` (types.SimpleNamespace | dict, required)
 - `key` (str, required)
 - `value` (Any, required)
 
-**Returns:** `Union[types.SimpleNamespace, dict]`
+**Returns:** `types.SimpleNamespace | dict`
 
 ---
 
@@ -1202,9 +1202,9 @@ Note:
 **Parameters:**
 
 - `agent` (Any, required)
-- `messages` (Union[str, List[dict]], required)
-- `tools` (List[Union[str, dict]], required)
-- `output` (Optional[dict], optional, default: `None`)
+- `messages` (str | List[dict], required)
+- `tools` (List[str | dict], required)
+- `output` (dict | None, optional, default: `None`)
 - `max_tool_calls` (int, optional, default: `10`)
 - `timeout_seconds` (float, optional, default: `300.0`)
 
@@ -1249,8 +1249,8 @@ Returns:
 **Parameters:**
 
 - `model_name` (str, required)
-- `project` (Optional[str], optional, default: `None`)
-- `location` (Optional[str], optional, default: `None`)
+- `project` (str | None, optional, default: `None`)
+- `location` (str | None, optional, default: `None`)
 
 **Returns:** `Any`
 
@@ -1315,7 +1315,7 @@ Returns:
 **Parameters:**
 
 - `url` (str, required)
-- `headers` (Optional[Dict[str, str]], optional, default: `None`)
+- `headers` (Dict[str, str] | None, optional, default: `None`)
 - `timeout` (float, optional, default: `30.0`)
 
 **Returns:** `Dict[str, Any]`
@@ -1345,9 +1345,9 @@ Returns:
 **Parameters:**
 
 - `url` (str, required)
-- `data` (Optional[Dict[str, Any]], optional, default: `None`)
-- `json` (Optional[Dict[str, Any]], optional, default: `None`)
-- `headers` (Optional[Dict[str, str]], optional, default: `None`)
+- `data` (Dict[str, Any] | None, optional, default: `None`)
+- `json` (Dict[str, Any] | None, optional, default: `None`)
+- `headers` (Dict[str, str] | None, optional, default: `None`)
 - `timeout` (float, optional, default: `30.0`)
 
 **Returns:** `Dict[str, Any]`
@@ -1371,7 +1371,7 @@ Returns:
 
 - `url` (str, required)
 - `data` (str, required)
-- `headers` (Optional[Dict[str, str]], optional, default: `None`)
+- `headers` (Dict[str, str] | None, optional, default: `None`)
 - `timeout` (float, optional, default: `30.0`)
 
 **Returns:** `Dict[str, Any]`
@@ -1395,7 +1395,7 @@ Returns:
 
 - `url` (str, required)
 - `json` (Dict[str, Any], required)
-- `headers` (Optional[Dict[str, str]], optional, default: `None`)
+- `headers` (Dict[str, str] | None, optional, default: `None`)
 - `timeout` (float, optional, default: `30.0`)
 
 **Returns:** `Dict[str, Any]`
@@ -1421,9 +1421,9 @@ Returns:
 
 - `method` (str, required)
 - `url` (str, required)
-- `data` (Optional[Dict[str, Any]], optional, default: `None`)
-- `json` (Optional[Dict[str, Any]], optional, default: `None`)
-- `headers` (Optional[Dict[str, str]], optional, default: `None`)
+- `data` (Dict[str, Any] | None, optional, default: `None`)
+- `json` (Dict[str, Any] | None, optional, default: `None`)
+- `headers` (Dict[str, str] | None, optional, default: `None`)
 - `timeout` (float, optional, default: `30.0`)
 
 **Returns:** `Dict[str, Any]`
@@ -1444,7 +1444,7 @@ Returns:
 **Parameters:**
 
 - `timeout` (float, optional, default: `30.0`)
-- `headers` (Optional[Dict[str, str]], optional, default: `None`)
+- `headers` (Dict[str, str] | None, optional, default: `None`)
 
 **Returns:** `HTTPSession`
 
@@ -1466,7 +1466,7 @@ Returns:
 
 - `session` (HTTPSession, required)
 - `url` (str, required)
-- `headers` (Optional[Dict[str, str]], optional, default: `None`)
+- `headers` (Dict[str, str] | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -1490,9 +1490,9 @@ Returns:
 
 - `session` (HTTPSession, required)
 - `url` (str, required)
-- `data` (Optional[Dict[str, Any]], optional, default: `None`)
-- `json` (Optional[Dict[str, Any]], optional, default: `None`)
-- `headers` (Optional[Dict[str, str]], optional, default: `None`)
+- `data` (Dict[str, Any] | None, optional, default: `None`)
+- `json` (Dict[str, Any] | None, optional, default: `None`)
+- `headers` (Dict[str, str] | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -1515,7 +1515,7 @@ Yields:
 
 - `url` (str, required)
 - `chunk_size` (int, optional, default: `8192`)
-- `headers` (Optional[Dict[str, str]], optional, default: `None`)
+- `headers` (Dict[str, str] | None, optional, default: `None`)
 - `timeout` (float, optional, default: `30.0`)
 
 **Returns:** `AsyncGenerator[bytes, NoneType]`
@@ -1540,7 +1540,7 @@ Yields:
 **Parameters:**
 
 - `url` (str, required)
-- `headers` (Optional[Dict[str, str]], optional, default: `None`)
+- `headers` (Dict[str, str] | None, optional, default: `None`)
 - `timeout` (float, optional, default: `30.0`)
 
 **Returns:** `AsyncGenerator[str, NoneType]`
@@ -1901,9 +1901,9 @@ Returns:
 
 - `element` (Any, required)
 - `attr` (str, required)
-- `default` (Optional[str], optional, default: `None`)
+- `default` (str | None, optional, default: `None`)
 
-**Returns:** `Optional[str]`
+**Returns:** `str | None`
 
 ---
 
@@ -1977,7 +1977,7 @@ Returns:
 - `soup` (Any, required)
 - `selector` (str, required)
 
-**Returns:** `Optional[Any]`
+**Returns:** `Any | None`
 
 ---
 
@@ -2017,7 +2017,7 @@ Raises:
 **Parameters:**
 
 - `obj` (Any, required)
-- `indent` (Optional[int], optional, default: `None`)
+- `indent` (int | None, optional, default: `None`)
 
 **Returns:** `str`
 
@@ -2069,7 +2069,7 @@ Example - Associate with explicit type ID:
 - `from_id` (str, required)
 - `to_type` (str, required)
 - `to_id` (str, required)
-- `association_type` (Optional[int], optional, default: `None`)
+- `association_type` (int | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -2262,7 +2262,7 @@ Example:
 
 - `client` (HubSpotClient, required)
 - `company_id` (str, required)
-- `properties` (Optional[List[str]], optional, default: `None`)
+- `properties` (List[str] | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -2289,7 +2289,7 @@ Example:
 
 - `client` (HubSpotClient, required)
 - `contact_id` (str, required)
-- `properties` (Optional[List[str]], optional, default: `None`)
+- `properties` (List[str] | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -2316,7 +2316,7 @@ Example:
 
 - `client` (HubSpotClient, required)
 - `deal_id` (str, required)
-- `properties` (Optional[List[str]], optional, default: `None`)
+- `properties` (List[str] | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -2373,7 +2373,7 @@ Example:
 
 - `client` (HubSpotClient, required)
 - `filters` (List[Dict[str, Any]], required)
-- `properties` (Optional[List[str]], optional, default: `None`)
+- `properties` (List[str] | None, optional, default: `None`)
 - `limit` (int, optional, default: `100`)
 
 **Returns:** `Dict[str, Any]`
@@ -2407,7 +2407,7 @@ Example:
 
 - `client` (HubSpotClient, required)
 - `filters` (List[Dict[str, Any]], required)
-- `properties` (Optional[List[str]], optional, default: `None`)
+- `properties` (List[str] | None, optional, default: `None`)
 - `limit` (int, optional, default: `100`)
 
 **Returns:** `Dict[str, Any]`
@@ -2441,7 +2441,7 @@ Example:
 
 - `client` (HubSpotClient, required)
 - `filters` (List[Dict[str, Any]], required)
-- `properties` (Optional[List[str]], optional, default: `None`)
+- `properties` (List[str] | None, optional, default: `None`)
 - `limit` (int, optional, default: `100`)
 
 **Returns:** `Dict[str, Any]`
@@ -2586,9 +2586,9 @@ Example:
 - `client` (lexflow.opcodes.opcodes_web_search.TavilyClient | None, optional, default: `None`)
 - `max_results` (int, optional, default: `5`)
 - `search_depth` (str, optional, default: `"basic"`)
-- `include_domains` (Optional[List[str]], optional, default: `None`)
-- `exclude_domains` (Optional[List[str]], optional, default: `None`)
-- `time_range` (Optional[str], optional, default: `None`)
+- `include_domains` (List[str] | None, optional, default: `None`)
+- `exclude_domains` (List[str] | None, optional, default: `None`)
+- `time_range` (str | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -2787,19 +2787,19 @@ Example:
 **Parameters:**
 
 - `client` (ApolloClient, required)
-- `organization_locations` (Optional[List[str]], optional, default: `None`)
-- `organization_not_locations` (Optional[List[str]], optional, default: `None`)
-- `organization_num_employees_ranges` (Optional[List[str]], optional, default: `None`)
-- `organization_industries` (Optional[List[str]], optional, default: `None`)
-- `q_organization_keyword_tags` (Optional[List[str]], optional, default: `None`)
-- `q_organization_sic_codes` (Optional[List[str]], optional, default: `None`)
-- `currently_using_any_of_technology_uids` (Optional[List[str]], optional, default: `None`)
-- `organization_ids` (Optional[List[str]], optional, default: `None`)
-- `q_organization_name` (Optional[List[str]], optional, default: `None`)
-- `revenue_range_min` (Optional[int], optional, default: `None`)
-- `revenue_range_max` (Optional[int], optional, default: `None`)
-- `total_funding_range_min` (Optional[int], optional, default: `None`)
-- `total_funding_range_max` (Optional[int], optional, default: `None`)
+- `organization_locations` (List[str] | None, optional, default: `None`)
+- `organization_not_locations` (List[str] | None, optional, default: `None`)
+- `organization_num_employees_ranges` (List[str] | None, optional, default: `None`)
+- `organization_industries` (List[str] | None, optional, default: `None`)
+- `q_organization_keyword_tags` (List[str] | None, optional, default: `None`)
+- `q_organization_sic_codes` (List[str] | None, optional, default: `None`)
+- `currently_using_any_of_technology_uids` (List[str] | None, optional, default: `None`)
+- `organization_ids` (List[str] | None, optional, default: `None`)
+- `q_organization_name` (List[str] | None, optional, default: `None`)
+- `revenue_range_min` (int | None, optional, default: `None`)
+- `revenue_range_max` (int | None, optional, default: `None`)
+- `total_funding_range_min` (int | None, optional, default: `None`)
+- `total_funding_range_max` (int | None, optional, default: `None`)
 - `per_page` (int, optional, default: `100`)
 - `page` (int, optional, default: `1`)
 
@@ -2841,11 +2841,11 @@ Example:
 
 - `client` (ApolloClient, required)
 - `locations` (List[str], required)
-- `employee_ranges` (Optional[List[str]], optional, default: `None`)
-- `keyword_tags` (Optional[List[str]], optional, default: `None`)
-- `industries` (Optional[List[str]], optional, default: `None`)
-- `sic_codes` (Optional[List[str]], optional, default: `None`)
-- `technology_uids` (Optional[List[str]], optional, default: `None`)
+- `employee_ranges` (List[str] | None, optional, default: `None`)
+- `keyword_tags` (List[str] | None, optional, default: `None`)
+- `industries` (List[str] | None, optional, default: `None`)
+- `sic_codes` (List[str] | None, optional, default: `None`)
+- `technology_uids` (List[str] | None, optional, default: `None`)
 - `per_page` (int, optional, default: `100`)
 - `page` (int, optional, default: `1`)
 
@@ -2881,8 +2881,8 @@ Example:
 
 - `client` (ApolloClient, required)
 - `organization_ids` (List[str], required)
-- `person_locations` (Optional[List[str]], optional, default: `None`)
-- `titles` (Optional[List[str]], optional, default: `None`)
+- `person_locations` (List[str] | None, optional, default: `None`)
+- `titles` (List[str] | None, optional, default: `None`)
 - `per_page` (int, optional, default: `100`)
 - `page` (int, optional, default: `1`)
 
@@ -2916,11 +2916,11 @@ Example:
 **Parameters:**
 
 - `client` (ApolloClient, required)
-- `organization_ids` (Optional[List[str]], optional, default: `None`)
-- `person_titles` (Optional[List[str]], optional, default: `None`)
-- `person_locations` (Optional[List[str]], optional, default: `None`)
-- `contact_email_status` (Optional[List[str]], optional, default: `None`)
-- `person_seniorities` (Optional[List[str]], optional, default: `None`)
+- `organization_ids` (List[str] | None, optional, default: `None`)
+- `person_titles` (List[str] | None, optional, default: `None`)
+- `person_locations` (List[str] | None, optional, default: `None`)
+- `contact_email_status` (List[str] | None, optional, default: `None`)
+- `person_seniorities` (List[str] | None, optional, default: `None`)
 - `per_page` (int, optional, default: `100`)
 - `page` (int, optional, default: `1`)
 
@@ -3130,13 +3130,13 @@ Example:
 - `envelope_id` (str, required)
 - `name` (str, required)
 - `email` (str, required)
-- `phone_number` (Optional[str], optional, default: `None`)
-- `documentation` (Optional[str], optional, default: `None`)
+- `phone_number` (str | None, optional, default: `None`)
+- `documentation` (str | None, optional, default: `None`)
 - `has_documentation` (bool, optional, default: `False`)
-- `birthday` (Optional[str], optional, default: `None`)
+- `birthday` (str | None, optional, default: `None`)
 - `refusable` (bool, optional, default: `False`)
 - `group` (int, optional, default: `1`)
-- `communicate_events` (Optional[Dict[str, str]], optional, default: `None`)
+- `communicate_events` (Dict[str, str] | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -3277,7 +3277,7 @@ Example:
 - `auto_close` (bool, optional, default: `True`)
 - `remind_interval` (int, optional, default: `3`)
 - `block_after_refusal` (bool, optional, default: `False`)
-- `deadline_at` (Optional[str], optional, default: `None`)
+- `deadline_at` (str | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -3587,8 +3587,8 @@ Example:
 **Parameters:**
 
 - `client` (ClicksignClient, required)
-- `status` (Optional[str], optional, default: `None`)
-- `name` (Optional[str], optional, default: `None`)
+- `status` (str | None, optional, default: `None`)
+- `name` (str | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -3751,7 +3751,7 @@ Example:
 - `client` (ClicksignClient, required)
 - `envelope_id` (str, required)
 - `document_id` (str, required)
-- `filename` (Optional[str], optional, default: `None`)
+- `filename` (str | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -3972,8 +3972,8 @@ Example:
 
 - `client` (Storage, required)
 - `bucket_name` (str, required)
-- `prefix` (Optional[str], optional, default: `None`)
-- `max_results` (Optional[int], optional, default: `None`)
+- `prefix` (str | None, optional, default: `None`)
+- `max_results` (int | None, optional, default: `None`)
 
 **Returns:** `list[lexflow.opcodes.opcodes_gcs.GCSObjectMetadata]`
 
@@ -4033,7 +4033,7 @@ Example:
 - `bucket_name` (str, required)
 - `object_name` (str, required)
 - `data` (bytes, required)
-- `content_type` (Optional[str], optional, default: `None`)
+- `content_type` (str | None, optional, default: `None`)
 
 **Returns:** `GCSObjectMetadata`
 
@@ -4393,7 +4393,7 @@ Returns:
 - `collection` (str, required)
 - `point_id` (int, required)
 - `vector` (List[float], required)
-- `payload` (Optional[Dict[str, Any]], optional, default: `None`)
+- `payload` (Dict[str, Any] | None, optional, default: `None`)
 
 **Returns:** `bool`
 
@@ -4419,7 +4419,7 @@ Returns:
 - `collection` (str, required)
 - `point_ids` (List[int], required)
 - `vectors` (List[List[float]], required)
-- `payloads` (Optional[List[Dict[str, Any]]], optional, default: `None`)
+- `payloads` (List[Dict[str, Any]] | None, optional, default: `None`)
 
 **Returns:** `bool`
 
@@ -4695,7 +4695,7 @@ Returns:
 - `collection` (str, required)
 - `point_id` (int, required)
 - `vector` (List[float], required)
-- `payload` (Optional[Dict[str, Any]], optional, default: `None`)
+- `payload` (Dict[str, Any] | None, optional, default: `None`)
 
 **Returns:** `bool`
 
@@ -4721,7 +4721,7 @@ Returns:
 - `collection` (str, required)
 - `point_ids` (List[int], required)
 - `vectors` (List[List[float]], required)
-- `payloads` (Optional[List[Dict[str, Any]]], optional, default: `None`)
+- `payloads` (List[Dict[str, Any]] | None, optional, default: `None`)
 
 **Returns:** `bool`
 
@@ -4847,9 +4847,9 @@ Returns:
 **Parameters:**
 
 - `history` (List[dict], required)
-- `role` (Optional[str], optional, default: `None`)
+- `role` (str | None, optional, default: `None`)
 
-**Returns:** `Optional[dict]`
+**Returns:** `dict | None`
 
 ---
 
@@ -5569,8 +5569,8 @@ Usage in workflow:
 - `subscriber` (SubscriberClient, required)
 - `project_id` (str, required)
 - `subscription_id` (str, required)
-- `timeout` (Optional[float], optional, default: `None`)
-- `max_messages` (Optional[int], optional, default: `None`)
+- `timeout` (float | None, optional, default: `None`)
+- `max_messages` (int | None, optional, default: `None`)
 - `batch_size` (int, optional, default: `10`)
 - `min_poll_interval` (float, optional, default: `0.1`)
 - `max_poll_interval` (float, optional, default: `5.0`)
@@ -5600,7 +5600,7 @@ Raises:
 **Parameters:**
 
 - `task` (Any, required)
-- `timeout` (Optional[float], optional, default: `None`)
+- `timeout` (float | None, optional, default: `None`)
 
 **Returns:** `Any`
 
@@ -5620,7 +5620,7 @@ Returns:
 **Parameters:**
 
 - `tasks` (List, required)
-- `timeout` (Optional[float], optional, default: `None`)
+- `timeout` (float | None, optional, default: `None`)
 
 **Returns:** `List[Any]`
 
@@ -5651,7 +5651,7 @@ Returns:
     Exception message as string (a Secret when the failing opcode saw one),
     or None if succeeded/not done
 
-**Returns:** `Union[str, lexflow.secret.Secret, NoneType]`
+**Returns:** `str | lexflow.secret.Secret | None`
 
 ---
 
@@ -5822,7 +5822,7 @@ Raises:
 **Parameters:**
 
 - `channel` (Channel, required)
-- `timeout` (Optional[float], optional, default: `None`)
+- `timeout` (float | None, optional, default: `None`)
 
 **Returns:** `Any`
 
@@ -5927,7 +5927,7 @@ Returns:
 **Parameters:**
 
 - `event` (Event, required)
-- `timeout` (Optional[float], optional, default: `None`)
+- `timeout` (float | None, optional, default: `None`)
 
 **Returns:** `bool`
 
@@ -5947,7 +5947,7 @@ Returns:
 **Parameters:**
 
 - `semaphore` (Semaphore, required)
-- `timeout` (Optional[float], optional, default: `None`)
+- `timeout` (float | None, optional, default: `None`)
 
 **Returns:** `bool`
 
@@ -6145,7 +6145,7 @@ Returns:
 **Parameters:**
 
 - `url` (str, required)
-- `text` (Optional[str], optional, default: `None`)
+- `text` (str | None, optional, default: `None`)
 
 **Returns:** `str`
 
@@ -6232,8 +6232,8 @@ Required scopes: channels:history, groups:history (for private), mpim:history, i
 - `client` (AsyncWebClient, required)
 - `channel` (str, required)
 - `limit` (int, optional, default: `100`)
-- `oldest` (Optional[str], optional, default: `None`)
-- `latest` (Optional[str], optional, default: `None`)
+- `oldest` (str | None, optional, default: `None`)
+- `latest` (str | None, optional, default: `None`)
 
 **Returns:** `List[Dict[str, Any]]`
 
@@ -6397,7 +6397,7 @@ Required scopes: channels:read, groups:read (for private), mpim:read, im:read
 **Parameters:**
 
 - `client` (AsyncWebClient, required)
-- `types` (Optional[str], optional, default: `None`)
+- `types` (str | None, optional, default: `None`)
 - `limit` (int, optional, default: `100`)
 - `exclude_archived` (bool, optional, default: `True`)
 
@@ -6424,9 +6424,9 @@ Required scopes: files:read
 **Parameters:**
 
 - `client` (AsyncWebClient, required)
-- `channel` (Optional[str], optional, default: `None`)
-- `user` (Optional[str], optional, default: `None`)
-- `types` (Optional[str], optional, default: `None`)
+- `channel` (str | None, optional, default: `None`)
+- `user` (str | None, optional, default: `None`)
+- `types` (str | None, optional, default: `None`)
 - `limit` (int, optional, default: `100`)
 
 **Returns:** `List[Dict[str, Any]]`
@@ -6503,7 +6503,7 @@ Required scopes: chat:write
 - `channel` (str, required)
 - `text` (str, required)
 - `post_at` (int, required)
-- `thread_ts` (Optional[str], optional, default: `None`)
+- `thread_ts` (str | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -6533,7 +6533,7 @@ See: https://api.slack.com/block-kit
 - `channel` (str, required)
 - `blocks` (List[Dict[str, Any]], required)
 - `text` (str, optional, default: `""`)
-- `thread_ts` (Optional[str], optional, default: `None`)
+- `thread_ts` (str | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -6562,7 +6562,7 @@ Required scopes: chat:write, chat:write.public (for public channels)
 - `client` (AsyncWebClient, required)
 - `channel` (str, required)
 - `text` (str, required)
-- `thread_ts` (Optional[str], optional, default: `None`)
+- `thread_ts` (str | None, optional, default: `None`)
 - `broadcast` (bool, optional, default: `False`)
 - `unfurl_links` (bool, optional, default: `True`)
 - `unfurl_media` (bool, optional, default: `True`)
@@ -6593,10 +6593,10 @@ Note: Does not require a Slack client, uses webhook directly
 
 - `url` (str, required)
 - `text` (str, required)
-- `blocks` (Optional[List[Dict[str, Any]]], optional, default: `None`)
-- `username` (Optional[str], optional, default: `None`)
-- `icon_emoji` (Optional[str], optional, default: `None`)
-- `icon_url` (Optional[str], optional, default: `None`)
+- `blocks` (List[Dict[str, Any]] | None, optional, default: `None`)
+- `username` (str | None, optional, default: `None`)
+- `icon_emoji` (str | None, optional, default: `None`)
+- `icon_url` (str | None, optional, default: `None`)
 - `timeout` (float, optional, default: `30.0`)
 
 **Returns:** `bool`
@@ -6640,8 +6640,8 @@ Required scopes: chat:write
 - `client` (AsyncWebClient, required)
 - `channel` (str, required)
 - `ts` (str, required)
-- `text` (Optional[str], optional, default: `None`)
-- `blocks` (Optional[List[Dict[str, Any]]], optional, default: `None`)
+- `text` (str | None, optional, default: `None`)
+- `blocks` (List[Dict[str, Any]] | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
@@ -6670,8 +6670,8 @@ Required scopes: files:write
 - `channels` (List[str], required)
 - `content` (str, required)
 - `filename` (str, required)
-- `title` (Optional[str], optional, default: `None`)
-- `initial_comment` (Optional[str], optional, default: `None`)
+- `title` (str | None, optional, default: `None`)
+- `initial_comment` (str | None, optional, default: `None`)
 
 **Returns:** `Dict[str, Any]`
 
