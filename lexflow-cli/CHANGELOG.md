@@ -2,6 +2,82 @@
 
 <!-- version list -->
 
+## v1.8.0 (2026-12-09)
+
+### Bug Fixes
+
+- **ci**: Grant issues write so the skill-sync workflow can file its issue
+  ([#126](https://github.com/inspira-legal/lex-flow/pull/126),
+  [`d84e606`](https://github.com/inspira-legal/lex-flow/commit/d84e6069c4a3a8437e9013903b5533245aee403f))
+
+- **core**: Http_* e clientes de opcode só alcançam hosts públicos (WAVE-988)
+  ([#150](https://github.com/inspira-legal/lex-flow/pull/150),
+  [`82859b5`](https://github.com/inspira-legal/lex-flow/commit/82859b58f634c25f00bcbc35fbed688bb6b2d4c6))
+
+- **core**: Sessões aiohttp dos clientes não vazam mais (WAVE-875)
+  ([#149](https://github.com/inspira-legal/lex-flow/pull/149),
+  [`31029c9`](https://github.com/inspira-legal/lex-flow/commit/31029c948e9cb8b6812b8f1790db2d10c87fbf40))
+
+- **deps**: Aiohttp >= 3.14.4 no core e na raiz (WAVE-863)
+  ([#145](https://github.com/inspira-legal/lex-flow/pull/145),
+  [`2326acc`](https://github.com/inspira-legal/lex-flow/commit/2326accbb5cda13e00882422429741e94e16ed3c))
+
+### Chores
+
+- Remove discontinued visual editor (lexflow-web)
+  ([#159](https://github.com/inspira-legal/lex-flow/pull/159),
+  [`e534a4a`](https://github.com/inspira-legal/lex-flow/commit/e534a4a3afa000ec29d69cdbcd062f4e721cc00d))
+
+- **ci**: Bump astral-sh/setup-uv to v10.3.0
+  ([#143](https://github.com/inspira-legal/lex-flow/pull/143),
+  [`3677eab`](https://github.com/inspira-legal/lex-flow/commit/3677eabae4baaf60bdc8de8819925cda11bf54c7))
+
+- **core**: Release 1.20.1
+  ([`6b6e61a`](https://github.com/inspira-legal/lex-flow/commit/6b6e61a8b004f8227cf7f8770a99d33c658df8a8))
+
+- **core**: Release 1.20.2
+  ([`a5415c3`](https://github.com/inspira-legal/lex-flow/commit/a5415c3cfa6a5ab720e59eac75501573521b0ea2))
+
+- **core**: Release 1.20.3
+  ([`af61933`](https://github.com/inspira-legal/lex-flow/commit/af6193396c3b63a54d4ac6407961f90dd830481e))
+
+- **core**: Release 1.20.4
+  ([`560ee03`](https://github.com/inspira-legal/lex-flow/commit/560ee0347897dcfe05034de0b7d60ae7cdd7aaa9))
+
+- **core**: Release 1.21.0
+  ([`ed02c48`](https://github.com/inspira-legal/lex-flow/commit/ed02c48d1a36b9bd01092190cf59b3907dc73b41))
+
+- **deps**: Update packages and fix dependabot alerts
+  ([#139](https://github.com/inspira-legal/lex-flow/pull/139),
+  [`3489e63`](https://github.com/inspira-legal/lex-flow/commit/3489e63fd38d66809f9fe6688e04863baab431b4))
+
+- **deps**: Upgrade locks and fix Dependabot alerts
+  ([#169](https://github.com/inspira-legal/lex-flow/pull/169),
+  [`bcf223a`](https://github.com/inspira-legal/lex-flow/commit/bcf223a08cd8f6b1a2ae407ad8d75b09df6d124c))
+
+- **deps**: Upgrade locks and fix Dependabot alerts
+  ([#158](https://github.com/inspira-legal/lex-flow/pull/158),
+  [`5bc1751`](https://github.com/inspira-legal/lex-flow/commit/5bc1751598709399d9a562af08bd0e9f55a6a5b2))
+
+- **web**: Build frontend library [skip ci]
+  ([`fcadab3`](https://github.com/inspira-legal/lex-flow/commit/fcadab33d818d5304a69b82cfa1bbbb662cc1302))
+
+- **web**: Release 1.17.0
+  ([`ac6c4f4`](https://github.com/inspira-legal/lex-flow/commit/ac6c4f4a6096378a2f64472aa1c66b4722c4ca40))
+
+### Documentation
+
+- Teach args/kwargs everywhere the old syntax survived
+  ([#129](https://github.com/inspira-legal/lex-flow/pull/129),
+  [`cc71b1f`](https://github.com/inspira-legal/lex-flow/commit/cc71b1f05cb7b4ce8c9f6b1bd7c615e48f9e5ccf))
+
+### Features
+
+- **core**: Secret type and per-opcode secret modes (WAVE-989)
+  ([#151](https://github.com/inspira-legal/lex-flow/pull/151),
+  [`a4f5d97`](https://github.com/inspira-legal/lex-flow/commit/a4f5d97d3b0202ca462237a70e4809fe557d9a13))
+
+
 ## v1.7.0 (2026-09-30)
 
 ### Bug Fixes
