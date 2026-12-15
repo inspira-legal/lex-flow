@@ -219,8 +219,7 @@ class Executor:
         self, name: str, args: list, kwargs: Optional[dict] = None
     ) -> Flow:
         """Execute opcode statement."""
-        arg_vals = [await self.ev.eval(a) for a in args]
-        kwarg_vals = {k: await self.ev.eval(v) for k, v in (kwargs or {}).items()}
+        arg_vals, kwarg_vals = await self.ev.eval_arguments(args, kwargs)
         await self.opcodes.call(name, arg_vals, kwarg_vals)
         return Flow.NEXT
 

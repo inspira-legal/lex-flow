@@ -1,6 +1,6 @@
 from typing import Any, AsyncGenerator, Callable, List, Optional, Union, get_type_hints
 from dataclasses import dataclass, field
-from functools import wraps
+from functools import partial, wraps
 from types import SimpleNamespace
 import asyncio
 import inspect
@@ -66,6 +66,42 @@ def bind_arguments(
         )
 
     return list(args[: len(params)]), kwargs
+
+
+def argument_binder(
+    name: str, sig: inspect.Signature
+) -> Callable[..., tuple[list[Any], dict[str, Any]]]:
+    """``bind_arguments`` for one opcode, reading its signature once.
+
+    Calls that fit take the short path; the rest go to ``bind_arguments``.
+    """
+    params = list(sig.parameters.values())
+    if params and params[-1].kind == inspect.Parameter.VAR_POSITIONAL:
+        return partial(bind_arguments, name, sig)
+
+    names = [p.name for p in params]
+    known = frozenset(names)
+    required = {p.name for p in params if p.default == inspect.Parameter.empty}
+    # Positional arguments that cover every required parameter by themselves
+    enough = max((i + 1 for i, n in enumerate(names) if n in required), default=0)
+
+    def bind(
+        args: list[Any], kwargs: Optional[dict[str, Any]] = None
+    ) -> tuple[list[Any], dict[str, Any]]:
+        if not kwargs:
+            fits = len(args) >= enough
+        else:
+            placed = names[: len(args)]
+            fits = (
+                kwargs.keys() <= known
+                and kwargs.keys().isdisjoint(placed)
+                and required <= kwargs.keys() | set(placed)
+            )
+        if not fits:
+            return bind_arguments(name, sig, args, kwargs)
+        return list(args[: len(names)]), dict(kwargs or {})
+
+    return bind
 
 
 def _check_secret_mode(mode: Optional[str]) -> None:
@@ -309,14 +345,14 @@ class OpcodeRegistry:
 
                 self.opcodes[opcode_name] = placeholder
             else:
+                bind = argument_binder(opcode_name, sig)
+
                 # wrapper that binds positional and keyword arguments
                 @wraps(func)
                 async def wrapper(
                     args: list[Any], kwargs: Optional[dict[str, Any]] = None
                 ) -> Any:
-                    bound_args, bound_kwargs = bind_arguments(
-                        opcode_name, sig, args, kwargs
-                    )
+                    bound_args, bound_kwargs = bind(args, kwargs)
                     return await self._invoke(
                         opcode_name, func, bound_args, bound_kwargs
                     )
@@ -360,14 +396,14 @@ class OpcodeRegistry:
             )
 
         # Get the signature for argument unpacking
-        sig = self.signatures[name]
+        bind = argument_binder(name, self.signatures[name])
 
         # Create wrapper with argument binding
         @wraps(implementation)
         async def wrapper(
             args: list[Any], kwargs: Optional[dict[str, Any]] = None
         ) -> Any:
-            bound_args, bound_kwargs = bind_arguments(name, sig, args, kwargs)
+            bound_args, bound_kwargs = bind(args, kwargs)
             return await self._invoke(name, implementation, bound_args, bound_kwargs)
 
         self._injected[name] = wrapper
