@@ -2,6 +2,31 @@
 
 <!-- version list -->
 
+## v1.21.1 (2026-12-15)
+
+### Chores
+
+- Remove discontinued visual editor (lexflow-web)
+  ([#159](https://github.com/inspira-legal/lex-flow/pull/159),
+  [`e534a4a`](https://github.com/inspira-legal/lex-flow/commit/e534a4a3afa000ec29d69cdbcd062f4e721cc00d))
+
+- **cli**: Release 1.8.0
+  ([`83affd7`](https://github.com/inspira-legal/lex-flow/commit/83affd7a0cdeb05df5a0d2ed05ec1305a5b33a8e))
+
+- **deps**: Upgrade locks and fix Dependabot alerts
+  ([#169](https://github.com/inspira-legal/lex-flow/pull/169),
+  [`bcf223a`](https://github.com/inspira-legal/lex-flow/commit/bcf223a08cd8f6b1a2ae407ad8d75b09df6d124c))
+
+- **deps**: Upgrade locks and fix Dependabot alerts
+  ([#158](https://github.com/inspira-legal/lex-flow/pull/158),
+  [`5bc1751`](https://github.com/inspira-legal/lex-flow/commit/5bc1751598709399d9a562af08bd0e9f55a6a5b2))
+
+### Performance Improvements
+
+- **core**: Run loops at half the CPU ([#171](https://github.com/inspira-legal/lex-flow/pull/171),
+  [`5b98254`](https://github.com/inspira-legal/lex-flow/commit/5b982545a1a962af29f8cfe769c15dfed164c639))
+
+
 ## v1.21.0 (2026-11-05)
 
 ### Features
